@@ -14,7 +14,7 @@ function App() {
         return (
           <div className="space-y-6">
             {/* Summary Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
               {mockMetrics.map((metric, index) => (
                 <SummaryCard
                   key={index}
@@ -32,7 +32,7 @@ function App() {
         return <DataTable data={mockUsers} />;
       case "analytics":
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
             {mockMetrics.map((metric, index) => (
               <SummaryCard
                 key={index}
@@ -68,7 +68,11 @@ function App() {
         )}
 
         {/* Sidebar */}
-        <div className={`${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-50 w-64 transition-transform duration-300 ease-in-out`}>
+        <div
+          className={`${
+            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-50 w-64 transition-transform duration-300 ease-in-out`}
+        >
           <Sidebar
             activeItem={activeSidebarItem}
             onItemClick={(item) => {
@@ -80,22 +84,34 @@ function App() {
 
         {/* Main Content */}
         <div className="flex-1 min-w-0">
-          {/* Mobile Header */}
+          {/* Mobile Header - Only show on mobile and tablet */}
           <div className="lg:hidden bg-white shadow-sm border-b border-gray-200 px-4 py-3 flex items-center justify-between">
             <button
               onClick={() => setSidebarOpen(true)}
               className="p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
               aria-label="Open menu"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
             </button>
-            <h1 className="text-lg font-semibold text-gray-900">SaaS Dashboard</h1>
+            <h1 className="text-lg font-semibold text-gray-900">
+              SaaS Dashboard
+            </h1>
             <div className="w-10" /> {/* Spacer for centering */}
           </div>
 
-          <div className="p-4 sm:p-6">
+          <div className="p-4 sm:p-6 lg:p-8">
             <div className="max-w-7xl mx-auto">{renderContent()}</div>
           </div>
         </div>

@@ -16,7 +16,6 @@ const SummaryCard: React.FC<SummaryCardProps> = ({ metric, chartData }) => {
     return num.toString();
   };
 
-
   const getIcon = (label: string) => {
     if (label.includes("Users")) return "👥";
     if (label.includes("Transactions")) return "💳";
@@ -56,8 +55,8 @@ const SummaryCard: React.FC<SummaryCardProps> = ({ metric, chartData }) => {
         </div>
         <div
           className={`flex items-center text-sm font-medium px-2 py-1 rounded-full ${
-            metric.changeType === "increase" 
-              ? "text-green-700 bg-green-100" 
+            metric.changeType === "increase"
+              ? "text-green-700 bg-green-100"
               : "text-red-700 bg-red-100"
           }`}
         >
@@ -74,11 +73,15 @@ const SummaryCard: React.FC<SummaryCardProps> = ({ metric, chartData }) => {
 
       {chartData && (
         <div className="mt-4">
-          <div className="text-xs text-gray-500 mb-2 font-medium">Trend (6 months)</div>
+          <div className="text-xs text-gray-500 mb-2 font-medium">
+            Trend (6 months)
+          </div>
           <SimpleBarChart data={chartData} />
           <div className="flex justify-between text-xs text-gray-400 mt-2">
             {chartData.labels.map((label, index) => (
-              <span key={index} className="font-medium">{label}</span>
+              <span key={index} className="font-medium">
+                {label}
+              </span>
             ))}
           </div>
         </div>

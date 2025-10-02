@@ -74,8 +74,18 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
                 aria-label="Search users"
               />
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <svg
+                  className="h-5 w-5 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
                 </svg>
               </div>
             </div>
@@ -113,15 +123,21 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
         </div>
       </div>
 
-      {/* Mobile Cards */}
-      <div className="block sm:hidden">
+      {/* Mobile Cards - Only show on mobile */}
+      <div className="block md:hidden">
         {filteredData.map((user) => (
-          <div key={user.id} className="p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+          <div
+            key={user.id}
+            className="p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors"
+          >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center mr-3">
                   <span className="text-white font-medium text-sm">
-                    {user.name.split(' ').map(n => n[0]).join('')}
+                    {user.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
                   </span>
                 </div>
                 <div>
@@ -130,17 +146,21 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <span className={getStatusBadge(user.status)}>{user.status}</span>
+                <span className={getStatusBadge(user.status)}>
+                  {user.status}
+                </span>
                 <span className={getRoleBadge(user.role)}>{user.role}</span>
               </div>
             </div>
-            <div className="text-sm text-gray-500">Last login: {user.lastLogin}</div>
+            <div className="text-sm text-gray-500">
+              Last login: {user.lastLogin}
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Desktop Table */}
-      <div className="hidden sm:block overflow-x-auto">
+      {/* Tablet/Desktop Table - Show on md screens and up */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full">
           <thead className="bg-gradient-to-r from-gray-50 to-blue-50">
             <tr>
@@ -168,7 +188,10 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
                   <div className="flex items-center">
                     <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center mr-3">
                       <span className="text-white font-medium text-xs">
-                        {user.name.split(' ').map(n => n[0]).join('')}
+                        {user.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
                       </span>
                     </div>
                     <div className="text-sm font-medium text-gray-900">
@@ -199,12 +222,24 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
       {filteredData.length === 0 && (
         <div className="text-center py-12">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.573M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              className="w-8 h-8 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.573M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
           </div>
           <p className="text-gray-500 text-lg">No users found</p>
-          <p className="text-gray-400 text-sm mt-1">Try adjusting your search or filters</p>
+          <p className="text-gray-400 text-sm mt-1">
+            Try adjusting your search or filters
+          </p>
         </div>
       )}
     </div>
