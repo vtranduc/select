@@ -13,17 +13,20 @@ A modern, responsive SaaS dashboard built with React, TypeScript, and Tailwind C
 ## Components
 
 ### Data Table
+
 - Real-time search functionality
 - Role and status filtering
 - Responsive design with horizontal scroll on mobile
 - Status and role badges with color coding
 
 ### Summary Cards
+
 - Key metrics display with change indicators
 - Simple bar chart visualization
 - Responsive grid layout
 
 ### Sidebar Navigation
+
 - Clean, modern design
 - Active state highlighting
 - User profile section
